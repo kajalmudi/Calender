@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Wall Calendar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="calendar-card" aria-label="Interactive wall calendar">
+        <div class="calendar-binding" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <header class="hero-section">
+          <img
+            id="heroImage"
+            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80"
+            alt="Nature landscape for the month"
+          />
+          <div class="month-chip">
+            <p id="heroYear">2026</p>
+            <h1 id="heroMonth">April</h1>
+          </div>
+        </header>
+
+        <div class="toolbar">
+          <button id="prevMonthBtn" class="btn ghost" aria-label="Go to previous month">
+            &#8592; Prev
+          </button>
+          <div class="month-title">
+            <h2 id="monthLabel">April 2026</h2>
+            <p id="rangeSummary">No date range selected</p>
+          </div>
+          <button id="nextMonthBtn" class="btn ghost" aria-label="Go to next month">
+            Next &#8594;
+          </button>
+        </div>
+
+        <section class="calendar-content">
+          <aside class="notes-panel">
+            <div class="notes-header">
+              <h3>Notes</h3>
+              <button id="clearNotesBtn" class="btn text">Clear</button>
+            </div>
+
+            <div class="note-mode">
+              <label for="noteScope">Attach note to:</label>
+              <select id="noteScope">
+                <option value="month">Current month</option>
+                <option value="range">Selected range</option>
+              </select>
+            </div>
+
+            <textarea
+              id="noteInput"
+              rows="8"
+              placeholder="Write notes for this month or selected range..."
+            ></textarea>
+            <button id="saveNoteBtn" class="btn primary">Save Note</button>
+            <p id="noteStatus" role="status" aria-live="polite"></p>
+          </aside>
+
+          <section class="grid-panel">
+            <div class="weekday-row" id="weekdayRow"></div>
+            <div class="date-grid" id="dateGrid"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
